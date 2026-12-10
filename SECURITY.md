@@ -1,0 +1,3 @@
+# Security policy (pre-release)
+
+Do not post database files, backups, logs containing paths, media, proprietary executable dumps, credentials or account information in public issues. Report unexpected data loss, incorrect sticker matching or unauthorized process termination privately to the maintainer using GitHub private vulnerability reporting once enabled. Include the release version, OS/client version and redacted diagnostic JSON if appropriate. Use synthetic fixtures to reproduce issues. Stop using the integration if verification or rollback reports ambiguity; retain backups and do not manually replace a live database. No support guarantee is made for unverified WhatsApp releases. The current candidate is not yet a public supported release.

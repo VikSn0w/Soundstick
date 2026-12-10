@@ -1,0 +1,20 @@
+name: Source validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test encoders
+        run: brew install ffmpeg webp
+      - name: Isolated engine tests
+        run: python3 -m unittest discover -s Tests -v
+      - name: Pack library model tests
+        run: bash Scripts/test-pack-library.sh
+      - name: Compile and verify app signature
+        run: bash build.sh
